@@ -1,0 +1,204 @@
+[
+ {
+  "id": "dk",
+  "buildingId": 78209456,
+  "name": "Дворец культуры",
+  "source": "https://ngs.ru/text/world/2021/08/28/70102328/",
+  "published": "2021-08-28",
+  "imageDate": null,
+  "frame": 64,
+  "status": "Modeled",
+  "confidence": "OSM / визуальная привязка по названию",
+  "check": "Колоннада, треугольный фронтон, три яруса окон. Требуются размеры, декор и точное число колонн."
+ },
+ {
+  "id": "hotel",
+  "buildingId": 107045833,
+  "name": "Гостиница",
+  "source": "https://ngs.ru/text/world/2021/08/28/70102328/",
+  "published": "2021-08-28",
+  "imageDate": null,
+  "frame": 68,
+  "status": "Modeled",
+  "confidence": "OSM / визуальная привязка по названию",
+  "check": "Два этажа, охристая штукатурка, красная отделка и жёлтая вывеска. Проверить боковой вход кафе."
+ },
+ {
+  "id": "mall",
+  "buildingId": 106798196,
+  "name": "ТЦ на Романова, 2",
+  "source": "https://arenda.maria-ra.ru/catalog/2090/",
+  "published": null,
+  "imageDate": null,
+  "frame": [
+   1,
+   2,
+   4
+  ],
+  "status": "Modeled",
+  "confidence": "Адрес, контур и вход OSM 2108768990",
+  "check": "Жёлтый и зелёный портал, козырёк, разбивка панелей, восточная стена, киоск и шаровые фонари. Проверить высоту, арендаторов и границу парковки."
+ },
+ {
+  "id": "station",
+  "buildingId": 3017763,
+  "name": "Вокзал",
+  "source": "https://ngs.ru/text/world/2021/08/28/70102328/",
+  "published": "2021-08-28",
+  "imageDate": null,
+  "frame": [
+   49,
+   56
+  ],
+  "status": "Modeled",
+  "confidence": "Контур OSM и фото",
+  "check": "Ранее построенная модель. Сверить восточную сторону и подсветку."
+ },
+ {
+  "id": "souvenir",
+  "buildingId": 1535215220,
+  "name": "Район Пролетарской, 97А/1",
+  "source": "https://ngs.ru/text/world/2021/08/28/70102328/",
+  "published": "2021-08-28",
+  "imageDate": null,
+  "frame": 70,
+  "status": "Referenced",
+  "confidence": "Приблизительная привязка к группе павильонов",
+  "check": "Сувенирная лавка и знак в жёлтой рамке. Уточнить корпус Пятёрочки и стороны перехода."
+ },
+ {
+  "id": "corner",
+  "buildingId": 188185170,
+  "name": "Романова и Спирякова",
+  "source": "https://photogoroda.com/photo-goroda-cherepanovo-photo-city-4558.html",
+  "published": null,
+  "imageDate": null,
+  "frame": 4,
+  "status": "Referenced",
+  "confidence": "Дом на углу по адресу и виду с улицы",
+  "check": "Кирпич, этажность и балконы. Нужен современный вид на перекрёсток."
+ },
+ {
+  "id": "school",
+  "buildingId": 106989240,
+  "name": "Школа № 3",
+  "source": "https://photogoroda.com/photo-goroda-cherepanovo-photo-city-4558.html",
+  "published": null,
+  "imageDate": null,
+  "status": "Referenced",
+  "confidence": "Сопоставление названия в альбоме и OSM",
+  "check": "Нужна текущая схема ограды, знаков и неровностей с обоих направлений."
+ },
+ {
+  "id": "yandex/panorama/centre-E",
+  "point": {
+   "x": 73.6,
+   "z": 507.4
+  },
+  "name": "Романова × Партизанская · На восток",
+  "source": "https://yandex.ru/maps/20107/cherepanovo/?l=stv%2Csta&ll=83.371597%2C54.221542&panorama%5Bdirection%5D=93.339%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=83.371632%2C54.22148&panorama%5Bspan%5D=111.412415%2C60&z=18",
+  "imageDate": "2025",
+  "published": null,
+  "confidence": "Виден подход, координаты опор оценочные. Координаты в ссылке относятся к камере.",
+  "status": "Modeled",
+  "check": "На стойке справа от перехода видны 40 и запрет остановки. Уточнить высоту."
+ },
+ {
+  "id": "yandex/panorama/centre-W",
+  "point": {
+   "x": 73.6,
+   "z": 507.4
+  },
+  "name": "Романова × Партизанская · На запад",
+  "source": "https://yandex.ru/maps/20107/cherepanovo/?l=stv%2Csta&ll=83.371597%2C54.221542&panorama%5Bdirection%5D=280.511%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=83.371632%2C54.22148&panorama%5Bspan%5D=111.412415%2C60&z=18",
+  "imageDate": "2025",
+  "published": null,
+  "confidence": "Виден подход, координаты опор оценочные. Координаты в ссылке относятся к камере.",
+  "status": "Modeled",
+  "check": "Зебра и ограды. Круглый знак с 40 слева от щита требует уточнения."
+ },
+ {
+  "id": "yandex/panorama/centre-N",
+  "point": {
+   "x": 73.6,
+   "z": 486
+  },
+  "name": "Романова × Партизанская · На север",
+  "source": "https://yandex.ru/maps/20107/cherepanovo/?l=stv%2Csta&ll=83.371597%2C54.221542&panorama%5Bdirection%5D=13.241%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=83.371544%2C54.221658&panorama%5Bspan%5D=111.412415%2C60&z=18",
+  "imageDate": "2025",
+  "published": null,
+  "confidence": "Виден подход, координаты опор оценочные. Координаты в ссылке относятся к камере.",
+  "status": "Modeled",
+  "check": "Переход вынесен к столовой. Видна пешеходная головка. Проверить вторую."
+ },
+ {
+  "id": "yandex/panorama/centre-S",
+  "point": {
+   "x": 73.6,
+   "z": 507.4
+  },
+  "name": "Романова × Партизанская · На юг",
+  "source": "https://yandex.ru/maps/20107/cherepanovo/?l=stv%2Csta&ll=83.371597%2C54.221542&panorama%5Bdirection%5D=184.46%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=83.371632%2C54.22148&panorama%5Bspan%5D=111.412415%2C60&z=18",
+  "imageDate": "2025",
+  "published": null,
+  "confidence": "Виден подход, координаты опор оценочные. Координаты в ссылке относятся к камере.",
+  "status": "Modeled",
+  "check": "Жёлтые рамки, ограда, красная башня на углу."
+ },
+ {
+  "id": "yandex/panorama/west",
+  "point": {
+   "x": 73.6,
+   "z": 507.4
+  },
+  "name": "Романова × Партизанская · С запада",
+  "source": "https://yandex.ru/maps/20107/cherepanovo/?l=stv%2Csta&ll=83.371597%2C54.221542&panorama%5Bdirection%5D=108.259%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=83.371017%2C54.221441&panorama%5Bspan%5D=56.107150%2C23.701239&z=18",
+  "imageDate": "2025",
+  "published": null,
+  "confidence": "Виден подход, координаты опор оценочные. Координаты в ссылке относятся к камере.",
+  "status": "Modeled",
+  "check": "Ромб, грузовик со стрелкой влево, переход, СТОП. Уточнить тактильные устройства."
+ },
+ {
+  "id": "yandex/panorama/east",
+  "point": {
+   "x": 73.6,
+   "z": 507.4
+  },
+  "name": "Романова × Партизанская · С востока",
+  "source": "https://yandex.ru/maps/20107/cherepanovo/?l=stv%2Csta&ll=83.371597%2C54.221542&panorama%5Bdirection%5D=291.834%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=83.37209%2C54.221504&panorama%5Bspan%5D=111.412415%2C60&z=18",
+  "imageDate": "2025",
+  "published": null,
+  "confidence": "Виден подход, координаты опор оценочные. Координаты в ссылке относятся к камере.",
+  "status": "Modeled",
+  "check": "Ромб, грузовик со стрелкой вправо, переход, СТОП."
+ },
+ {
+  "id": "yandex/panorama/north",
+  "point": {
+   "x": 73.6,
+   "z": 486
+  },
+  "name": "Романова × Партизанская · С севера",
+  "source": "https://yandex.ru/maps/20107/cherepanovo/?l=stv%2Csta&ll=83.371597%2C54.221542&panorama%5Bdirection%5D=162.587%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=83.371465%2C54.221904&panorama%5Bspan%5D=111.412415%2C60&z=18",
+  "imageDate": "2025",
+  "published": null,
+  "confidence": "Виден подход, координаты опор оценочные. Координаты в ссылке относятся к камере.",
+  "status": "Modeled",
+  "check": "Уступите дорогу, светофор и СТОП. Знак перехода частично закрыт подписью."
+ },
+ {
+  "id": "yandex/panorama/south",
+  "point": {
+   "x": 73.6,
+   "z": 507.4
+  },
+  "name": "Романова × Партизанская · С юга",
+  "source": "https://yandex.ru/maps/20107/cherepanovo/?l=stv%2Csta&ll=83.371597%2C54.221542&panorama%5Bdirection%5D=18.326%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=83.371665%2C54.221234&panorama%5Bspan%5D=111.412415%2C60&z=18",
+  "imageDate": "2025",
+  "published": null,
+  "confidence": "Виден подход, координаты опор оценочные. Координаты в ссылке относятся к камере.",
+  "status": "Modeled",
+  "check": "Переход и Уступите дорогу. Проверить комплект дополнительных табличек."
+ }
+]

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Черепаново · Ночная поездка</title>
+<link rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<canvas id="road" aria-label="Ночная поездка по зимней дороге"></canvas>
+<div id="hud" hidden>
+  <div class="place">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 30 18 4l15 26H3Z M12 30l6-17 6 17 M18 26v4 M18 21v2"/></svg>
+    <div><b>ЧЕРЕПАНОВО</b><small><span id="distance">0,0 КМ</span><span id="street"></span></small></div>
+  </div>
+  <nav>
+    <button id="sprint" title="Заезд · G" aria-label="Выбрать соперника"><svg viewBox="0 0 24 24"><path d="M4 22V3m0 1c6-5 10 4 17-1v11c-7 5-11-4-17 1"/><path fill="currentColor" stroke="none" d="M4 4q3-2 5.7-.8v5.5Q7 7.7 4 9.5zm5.7 4.7 5.6 1.8V16l-5.6-1.8zm5.6 1.8V5q3 .6 5.7-2v5.5q-2.7 2.6-5.7 2z"/></svg></button>
+    <button id="mapOpen" title="Телефон · M" aria-label="Открыть телефон"><svg viewBox="0 0 24 24"><rect x="5.5" y="1.5" width="13" height="21" rx="3"/><path d="M10 4h4M11 20h2"/></svg></button>
+    <button id="camera" title="Камера · V" aria-label="Сменить камеру"><svg viewBox="0 0 24 24"><path d="M3 6.5h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+    <button id="recover" class="mobile" aria-label="Вернуться на дорогу"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+    <button id="wipe" class="mobile" aria-label="Дворники"><svg viewBox="0 0 24 24"><path d="M2 7q10-5 20 0l-3 11q-7-3-14 0zM12 16l5-8"/></svg></button>
+    <button id="sound" aria-label="Звук" title="Звук · N"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M15.5 8.5q3 3.5 0 7 M18 5q6 7 0 14"/></svg></button>
+    <button id="full" aria-label="Во весь экран" title="Во весь экран · L"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+    <button id="pause" aria-label="Пауза" title="Пауза · Esc"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2.6"/></svg></button>
+  </nav>
+  <div class="mobile rotate">Поверни телефон горизонтально</div>
+  <div class="mobile" id="pads">
+    <button id="steering" aria-label="Руль, ведите пальцем влево или вправо">
+      <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+      <i></i>
+      <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+    <div class="pedals">
+      <button id="hand" aria-label="Ручник"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M4 5q-5 7 0 14M20 5q5 7 0 14M12 8v5m0 3v.1"/></svg>Ручник</button>
+      <button id="brake" aria-label="Тормоз и задний ход"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h12M6 12h12M6 15h12"/></svg>Тормоз</button>
+      <button id="gas" aria-label="Газ"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 6v12M14 6v12"/></svg>Газ</button>
+    </div>
+  </div>
+  <button id="mini" title="Открыть навигатор · M" aria-label="Открыть навигатор">
+    <canvas id="radar" width="360" height="260"></canvas>
+    <span id="cue" hidden><b id="cueArrow"></b><span id="cueText"></span><span id="cueTotal"></span></span>
+  </button>
+  <div id="split" hidden>
+    <div><b id="raceName"></b><span id="raceGap"></span></div>
+    <div id="raceTrack"><i></i><em></em></div>
+    <div><span id="raceLeft"></span><span id="raceTime"></span></div>
+  </div>
+  <div id="signal" hidden></div>
+  <div class="pace"><span id="gear">1</span><span id="speed">0</span><small>КМ/Ч</small><span id="park" hidden>РУЧНИК</span></div>
+  <div id="shifter" hidden><button id="shiftDown" aria-label="Передача вниз">−</button><button id="shiftUp" aria-label="Передача вверх">+</button></div>
+  <div id="hints">
+    <span><kbd>G</kbd> Заезд</span><span><kbd>W</kbd> Газ</span><span><kbd>S</kbd> Тормоз</span>
+    <span><kbd>A</kbd> <kbd>D</kbd> Руль</span><span><kbd>Пробел</kbd> Ручник</span>
+  </div>
+</div>
+<dialog id="raceBox" aria-labelledby="raceTitle">
+  <small>УЛИЦА КИРОВА &nbsp; / &nbsp; 800 М</small>
+  <h2 id="raceTitle">Выбери соперника</h2>
+  <div id="raceDetails"></div>
+  <button id="raceVaz"><i></i><span><b>ВАЗ-2106</b><small>гонка с долбоебом</small></span><strong>›</strong></button>
+  <button id="raceJetta"><i></i><span><b>VW Jetta II</b><small>Серебристая · быстрый старт</small></span><strong>›</strong></button>
+  <div class="raceActions"><button id="raceBack">Назад</button><button id="raceLeave" hidden>Свободная езда</button></div>
+</dialog>
+<pre id="debug" hidden></pre>
+<div id="toast" hidden></div>
+<section id="menu" hidden>
+ <div class="panel">
+   <small>ЧЕРЕПАНОВО &nbsp; / &nbsp; НОЧНАЯ ПОЕЗДКА</small>
+   <h1>Пауза</h1>
+   <button id="resume">Продолжить <kbd>Esc</kbd></button>
+   <button id="racePause">Заезд <kbd>G</kbd></button>
+   <button id="mapPause">Телефон <kbd>M</kbd></button>
+   <button id="reset">На старт <kbd>Shift + R</kbd></button>
+   <label>Коробка <select id="transmission"><option value="auto">Автопереключение</option><option value="manual">Ручная · 4 ст.</option></select></label>
+   <div id="gearHelp" hidden>R · N · 1 · 2 · 3 · 4 &nbsp; <span class="desktop">Q / Z ниже · E / X выше</span><span class="mobile">− ниже · + выше</span><br>Автосцепление. Включай R после остановки. Для движения назад нажми газ.</div>
+   <label>Помощь в заносе <input id="assist" type="checkbox"></label>
+   <label>Интерфейс · H <input id="showHud" type="checkbox"></label>
+   <label>Инерция головы <input id="motion" type="checkbox" checked></label>
+   <label>Разрешение <select id="quality"><option value="1">100%</option><option value="0.83">83%</option><option value="0.67">67%</option><option value="0.5">50%</option></select></label>
+   <label>Окружение <select id="environment"><option value="auto">Авто</option><option value="compact">Мобильное</option><option value="full">Детальное</option></select></label>
+   <label>Громкость <input id="volume" type="range" min="0" max="100" value="65"></label>
+   <p class="desktop">W / S &nbsp; Газ и тормоз · Удерживай S для заднего хода<br>A / D &nbsp; Руль · Пробел &nbsp; Ручник · Мышь &nbsp; Осмотр<br>V / C &nbsp; Камера · Колесо &nbsp; Зум · ПКМ &nbsp; Сдвиг · Home &nbsp; Вид сзади<br>R &nbsp; На дорогу · B &nbsp; Дворники · T &nbsp; Коробка<br>Х / Ъ &nbsp; Задние поворотники<br>N &nbsp; Звук · L &nbsp; Полный экран · H &nbsp; Интерфейс · F3 &nbsp; Телеметрия</p>
+   <p class="mobile">Веди палец по стрелкам для плавного поворота. <span class="automatic">Удерживай тормоз для заднего хода.</span> Потяни по экрану для осмотра, двумя пальцами меняй масштаб и сдвигай вид. Двойное касание вернёт камеру за машину.</p>
+   <div class="credits">
+     <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+     <a class="osm" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Рельеф Mapzen</a>
+     <a class="osm" id="mapData" download="city.json" href="#">Данные ODbL</a>
+     <a class="osm" href="https://sketchfab.com/3d-models/abandoned-soviet-car-izh-2715-b97884f0730d42a68c1a6a9a9874159d" target="_blank" rel="noopener">ИЖ-2715 · адаптация скана © Mikhail Volkov</a>
+     <a class="osm" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+   </div>
+ </div>
+</section>
+<section id="atlas" aria-label="Телефон" hidden>
+ <div class="handset">
+  <div class="phoneBar">
+   <div class="apps">
+    <button id="mapsTab" aria-pressed="true" aria-controls="navApp"><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8Z" fill="currentColor"/></svg>Навигатор</button>
+    <button id="musicTab" aria-pressed="false" aria-controls="musicApp"><svg viewBox="0 0 24 24"><path d="M8 18V5l13-3v13M8 9l13-3"/><ellipse cx="5" cy="18" rx="3" ry="2.6" fill="currentColor"/><ellipse cx="18" cy="15" rx="3" ry="2.6" fill="currentColor"/></svg>Музыка</button>
+   </div>
+   <button id="mapClose" aria-label="Свернуть телефон" title="Свернуть · Esc"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+  </div>
+  <div id="navApp">
+  <canvas id="mapCanvas" aria-label="Выбери точку для маршрута или переноса"></canvas>
+  <header class="atlas-head">
+    <div class="atlas-title"><small>КАРТА ГОРОДА</small><strong>Черепаново</strong></div>
+    <div class="atlas-search">
+      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input type="search" id="mapSearch" aria-label="Поиск улиц и мест" placeholder="Место или адрес" autocomplete="off" spellcheck="false" maxlength="100">
+      <button id="savedSites" aria-label="Избранное" title="Избранное"><svg viewBox="0 0 24 24"><path d="M5 3H19V21L12 16L5 21Z"/></svg></button>
+      <button id="mapFilters" aria-label="Фильтры карты" title="Фильтры карты"><svg viewBox="0 0 24 24"><path d="M3 6H7M11 6H21M3 17H13M17 17H21"/><circle cx="9" cy="6" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button>
+      <div id="mapResults" hidden></div>
+    </div>
+  </header>
+  <div class="atlas-tools">
+    <button id="centerCar" title="Где машина" aria-label="Где машина"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button>
+    <button id="fitTown" title="Весь город" aria-label="Весь город"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+    <button id="zoomIn" aria-label="Приблизить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="zoomOut" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  </div>
+  <section id="siteCard" aria-live="polite" hidden>
+    <canvas width="80" height="80" id="siteIcon"></canvas>
+    <div><strong id="siteName"></strong><div id="siteCategory"></div></div>
+    <button id="siteClose" aria-label="Закрыть карточку"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
+    <div id="siteMeta"><div id="siteAddress"></div><div id="siteHours"></div><div id="siteAccess"></div></div>
+    <div id="siteActions"><button id="siteRoute">Построить маршрут</button><button id="siteStar" aria-pressed="false">В избранное</button></div>
+  </section>
+  <div class="atlas-action">
+    <div aria-live="polite"><small id="mapCaption">МАШИНА</small><strong id="mapLocation"></strong></div>
+    <span id="mapTip">Выбери точку на карте</span>
+    <button id="goThere" title="Перенести машину в выбранную точку" hidden>Перенести</button>
+    <button id="routeGo" hidden>Поехали</button>
+    <button id="routeEnd" hidden>Завершить</button>
+  </div>
+  <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+  </div>
+  <div id="musicApp" hidden>
+    <section id="sources">
+    <button id="nowPlaying" hidden><svg viewBox="0 0 24 24"><path d="M4 10v5m5-9v13m6-16v18m5-13v9" stroke-width="2.5"/></svg><span id="resumeTitle"></span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button id="browseSongs"><svg viewBox="0 0 24 24"><path d="M8 18V6l13-3v12M8 10l13-3"/><ellipse cx="5" cy="18" rx="3" ry="2.6"/><ellipse cx="18" cy="15" rx="3" ry="2.6"/></svg>Музыка с устройства</button>
+    <h2>VK Музыка</h2>
+    <form id="musicForm">
+      <input id="musicQuery" type="search" maxlength="1500" aria-label="Ссылка на плейлист VK или поисковый запрос" placeholder="Поиск или ссылка" autocomplete="off" spellcheck="false">
+      <button id="musicSubmit" type="submit">Открыть</button>
+    </form>
+    <div id="musicHelp" role="status">Вставь ссылку на плейлист или найди трек в VK. Для плеера с обложками и названиями на магнитоле выбери музыку с устройства.</div>
+    <div id="musicPlayer" hidden>
+      <div class="musicTools"><a id="musicExternal" target="_blank" rel="noopener noreferrer">Открыть в VK ↗</a><button id="musicStop">Остановить</button></div>
+      <div id="musicFrame"></div>
+      <input id="vkCaption" type="text" maxlength="180" placeholder="Подпись трека на магнитоле" aria-label="Подпись трека на магнитоле">
+      <p>VK не передаёт названия песен. Без подписи на дисплее будет «VK Музыка».</p>
+    </div>
+    </section>
+    <section id="localDeck" aria-label="Плеер" hidden>
+      <div class="deckTop">
+        <button id="library" aria-label="Выбрать другую музыку" title="Источники"><svg viewBox="0 0 24 24"><path d="M4 5v14M9 5v14m5-13 6 13" stroke-width="2.5"/></svg></button>
+        <span id="songIndex"></span>
+        <button id="openQueue" aria-label="Очередь" title="Очередь" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 11h10M3 17h8M16 10l6 5-6 5Z"/></svg></button>
+      </div>
+      <div class="cover">
+        <canvas id="sleeve" width="440" height="440" aria-hidden="true"></canvas>
+        <img id="albumArt" alt="" hidden>
+      </div>
+      <div class="metadata" aria-live="polite"><strong id="songName"></strong><div id="artistName"></div></div>
+      <div class="timeline">
+        <input id="seekTrack" type="range" aria-label="Позиция трека" min="0" max="1000" step="1" value="0" disabled>
+        <div class="timeCodes"><span id="played">0:00</span><span id="duration">–:––</span></div>
+      </div>
+      <div class="transport">
+        <button id="shuffle" aria-label="Перемешать" title="Перемешать" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6h1q4 0 7 6t7 6h3M3 18h1q3 0 5-3m5-6q2-3 4-3h3m-3-3 3 3-3 3m0 6 3 3-3 3"/></svg></button>
+        <button id="previous" aria-label="Предыдущий трек"><svg viewBox="0 0 24 24"><path d="M4 4h2v16H4zM20 4 7 12l13 8Z"/></svg></button>
+        <button id="playPause" aria-label="Воспроизвести"><svg viewBox="0 0 24 24"><path id="playGlyph" d="M6 3v18l15-9Z"/></svg></button>
+        <button id="next" aria-label="Следующий трек"><svg viewBox="0 0 24 24"><path d="M20 4h-2v16h2zM4 4l13 8-13 8Z"/></svg></button>
+        <button id="repeat" aria-label="Повтор выключен" title="Повтор выключен" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 12V9q0-3 3-3h13m-3-3 3 3-3 3M20 12v3q0 3-3 3H4m3-3-3 3 3 3"/></svg></button>
+      </div>
+      <div class="songLevel"><svg viewBox="0 0 24 24"><path d="M10 5 5 9H2v6h3l5 4ZM15 9q3 3 0 6m3-9q6 6 0 12"/></svg><input id="songVolume" type="range" aria-label="Громкость музыки" min="0" max="100" value="80"></div>
+      <div id="songQueue" aria-label="Очередь треков" hidden></div>
+    </section>
+    <audio id="tracks" preload="metadata" hidden></audio>
+    <input type="file" id="files" multiple accept="audio/*" hidden>
+  </div>
+ </div>
+</section>
+<aside id="status">Прогреваем двигатель…</aside>
+<script>/*GAME*/</script>
+</body></html>

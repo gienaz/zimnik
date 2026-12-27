@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Черепаново · карта исследования</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 "Segoe UI",sans-serif;background:#10191f;color:#edf4fb;margin:3vw auto;max-width:1200px;padding:0 22px}h1{font-size:clamp(24px,4vw,42px);letter-spacing:-.03em;margin:0 0 .2em}p{color:#b8c9d1;margin:6px 0 14px}a{color:#f1c17f}main{display:grid;grid-template-columns:minmax(0,2.3fr) 1fr;gap:24px}aside{border-left:1px solid #38505f;padding-left:20px}small{display:block;color:#a0b4c0}canvas{width:100%;cursor:crosshair;background:#0b151d}input{background:#1c2b34;border:1px solid #425261;border-radius:6px;padding:.7em;color:white;width:100%;font:inherit}header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:1em 0}b{color:#ffd693}i{display:inline-block;width:12px;height:12px;margin-right:.3em;border-radius:3px}h2{margin:.6em 0 .15em}#detail{white-space:pre-line}ul{padding-left:1.1em} @media(max-width:700px){main{display:block}aside{border:0;padding:16px 0}}
+</style>
+<small>ЧЕРЕПАНОВО　 /　 ЗИМНИК　 /　 250 × 250 М</small>
+<h1>Карта исследования</h1><p id="stats"></p>
+<header></header>
+<main><div><canvas width="1260" height="1110"></canvas>
+<small>Север сверху. Расчётная область игры включает окрестности. Выберите квадрат, чтобы увидеть список улиц и объектов. © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0</small></div>
+<aside><input type="search" placeholder="Улица, магазин или адрес"><h2></h2><p id="detail"></p><section></section><ul></ul><small>Статус показывает наивысшую стадию отдельного объекта. Ни один квадрат не проверен целиком. Знаки и точки установки светофоров оценочные.</small></aside></main>
+<script>
+const {grid,stats,roads,rails,stores,references}=/*DATA*/
+const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d')
+const colors={Unexplored:'#202d35',GIS:'#325466',Referenced:'#cf9151',Modeled:'#4eb494',Verified:'#85be48'}
+const labels=['Без обследования','ГИС','Есть фото','Есть отдельная модель','Сверено полностью']
+const sites=new Map(stores.map(([id,n,a])=>[id,n+' · '+a]))
+$('#stats').textContent=stats.streets+' названия улиц · '+stats.withPhoto+' из '+stats.total+' квадратов с привязанным снимком ('+stats.photoPercent.toFixed(2)+' %) · '+stats.roadCells+' с дорогами'
+for(const [i,k] of Object.keys(colors).entries())$('header').innerHTML+='<span><i style="background:'+colors[k]+'"></i>'+labels[i]+'  '+stats.counts[k]+'</span>'
+let selected=grid.find(c=>c.id==='0,1')
+const norm=s=>s.toLowerCase().replaceAll('ё','е')
+function draw(pick){
+ const q=norm($('input').value),hit=c=>!q||c.streets.concat(c.stores.map(id=>sites.get(id))).some(n=>norm(n).includes(q))
+ if(pick&&q)selected=grid.find(hit)||selected
+ ctx.clearRect(0,0,1260,1110)
+ for(const [i,c] of grid.entries()){
+   ctx.globalAlpha=hit(c)?1:.21
+   ctx.fillStyle=colors[c.status];ctx.fillRect(i%42*30,Math.floor(i/42)*30,29,29)
+ }
+ ctx.globalAlpha=1
+ for(const list of [roads,rails]){
+   ctx.beginPath();ctx.strokeStyle=list===roads?'#dce8eeaa':'#df9967';ctx.lineWidth=list===roads?1.35:1
+   for(const line of list)for(const [i,[x,z]] of line.entries())ctx[i?'lineTo':'moveTo'](540+x*.12,600+z*.12)
+   ctx.stroke()
+ }
+ const i=grid.indexOf(selected),c=selected
+ ctx.strokeStyle='#fff5b9';ctx.lineWidth=4;ctx.strokeRect(i%42*30,Math.floor(i/42)*30,29,29)
+ $('h2').textContent='Квадрат '+c.id+' · '+c.status
+ $('#detail').textContent=(c.streets.join(', ')||'Без именованных улиц')+'\n\nЗданий · '+c.buildings+'\nЗнаков · '+c.signs+'\nСветофоров · '+c.signals+'\nНеровностей · '+c.bumps.length
+ $('section').replaceChildren();$('ul').replaceChildren()
+ for(const id of c.references){
+   const r=references.find(e=>e.id===id),a=document.createElement('a'),p=document.createElement('p')
+   a.textContent=r.name;a.href=r.source;p.textContent=r.check;$('section').append(a,p)
+ }
+ for(const id of c.stores){const li=document.createElement('li');li.textContent=sites.get(id);$('ul').append(li)}
+}
+canvas.onclick=e=>{selected=grid[Math.floor(37*e.offsetY/canvas.clientHeight)*42+Math.floor(42*e.offsetX/canvas.clientWidth)]||selected;draw(false)}
+$('input').oninput=()=>draw(true);draw(false)
+</script>
