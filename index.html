@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#08090b">
 <title>Черепаново — «Зимник» · Игра и трейлер</title>
 <meta property="og:title" content="Черепаново — Зимник">
-<meta property="og:description" content="За рулём Москвича по ночному Черепаново. Свободная езда и гонки на Кирова.">
+<meta property="og:description" content="За рулём Москвича по ночному Черепаново. Свободная езда, уличные вызовы и гонки на Кирова.">
 <meta property="og:image" content="https://gienaz.github.io/zimnik/poster.jpg">
 <style>
 *{box-sizing:border-box}
@@ -16,8 +16,9 @@ header,footer{display:flex;align-items:center;justify-content:space-between;gap:
 header{margin-bottom:20px}
 h1{font-size:clamp(26px,6vw,64px);letter-spacing:-.04em;font-style:italic;font-weight:900;line-height:1;margin:0}
 small{color:#ffb14d;font:bold 12px monospace;letter-spacing:.22em;display:block;margin:0 0 8px}
-video{display:block;width:100%;aspect-ratio:1280/538;background:#050505}
-footer{margin-top:18px;font-size:14px;color:#bfbcba}
+video{display:block;width:100%;aspect-ratio:16/9;background:#050505}
+footer{margin-top:18px;font-size:14px;color:#bfbcba;flex-wrap:wrap}
+@media(max-width:550px){footer span{width:100%}footer a{font-size:12px;padding:11px 8px}}
 a{padding:12px 14px;color:#ffbc63;text-decoration:none;border:1px solid #6e502c;border-radius:6px;font-weight:bold}
 a:focus-visible,a:hover{background:#ffbc63;color:#08090b}
 header a{background:#ffb14d;color:#08090b;border-color:#ffb14d;padding:13px clamp(16px,4vw,32px)}
@@ -27,9 +28,12 @@ header a{background:#ffb14d;color:#08090b;border-color:#ffb14d;padding:13px clam
 </head>
 <body>
 <main>
-<header><div><small>ЗИМНИК</small><h1>ЧЕРЕПАНОВО</h1></div><a href="./play/">Играть</a></header>
-<video controls playsinline preload="metadata" poster="./poster.jpg" src="./trailer.mp4?v=2" aria-label="Трейлер игры Черепаново"></video>
-<footer><span>Трейлер · 0:36</span><a href="./trailer.mp4?v=2" download="Cherepanovo.mp4">Скачать MP4</a></footer>
+<header><div><small>ЗИМНИК</small><h1>ЧЕРЕПАНОВО</h1></div><a href="./play/?v=69b7f6c3">Играть</a></header>
+<video controls playsinline preload="metadata" poster="./poster.jpg?v=4" aria-label="Ночной трейлер игры Черепаново">
+<source src="./trailer.mp4?v=4" type="video/mp4" media="(max-width: 960px)">
+<source src="./trailer-hd.mp4?v=4" type="video/mp4">
+</video>
+<footer><span>Ночные вызовы · 0:28</span><a href="./trailer.mp4?v=4" download="Zimnik-Phone.mp4">540p · 6,5 МБ</a><a href="./trailer-hd.mp4?v=4" download="Zimnik-Night.mp4">720p · 25,4 МБ</a></footer>
 </main>
 </body>
 </html>
